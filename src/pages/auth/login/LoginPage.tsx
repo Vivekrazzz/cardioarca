@@ -4,9 +4,9 @@ import LoginImage from "@/assets/login/login-Image.jpg";
 export default function LoginPage() {
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
-      <div className="flex flex-col gap-4 p-6 md:p-10">
-        <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-sm">
+      <div className="flex flex-col gap-4 p-1 border md:p-10">
+        <div className="flex flex-1 items-center justify-center ">
+          <div className="w-full max-w-sm p-6 bg-greys-200 rounded-lg shadow-lg">
             <LoginForm />
           </div>
         </div>

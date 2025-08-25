@@ -93,7 +93,13 @@ export function LoginForm({
         {error && (
           <div className="text-red-500 text-sm text-center">{error}</div>
         )}
-        <Button type="submit" className="w-full" disabled={loading}>
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full"
+          disabled={loading}
+          size="medium"
+        >
           {loading ? "Logging in..." : "Login"}
         </Button>
       </div>
