@@ -6,16 +6,15 @@
  *
  */
 
-import axios from "axios";
 import { BASE_URL } from "../config/baseURL";
 import { redirect } from "react-router-dom";
 import { removeTokens, saveTokens } from "@/lib/helpers/tokenStorage.helper";
-import type {
-  AxiosError,
-  AxiosInstance,
-  AxiosResponse,
-  CancelTokenSource,
-  InternalAxiosRequestConfig,
+import axios, {
+  type AxiosInstance,
+  type AxiosError,
+  type AxiosResponse,
+  type CancelTokenSource,
+  type InternalAxiosRequestConfig,
 } from "axios";
 
 let cancelTokenSources: CancelTokenSource[] = [];
