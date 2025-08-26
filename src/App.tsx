@@ -1,11 +1,10 @@
-import LoginPage from "./pages/auth/login/LoginPage";
+import LoginPage from './pages/auth/login/LoginPage'
 
 function App() {
-  return (
-    <>
-      <LoginPage />
-    </>
-  );
+    return (
+        <>
+            <LoginPage />
+        </>
+    )
 }
-
-export default App;
+export default App

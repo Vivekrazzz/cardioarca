@@ -1,12 +1,12 @@
-import React from "react";
-import LoginPage from "./LoginPage";
+import React from 'react'
+import LoginPage from './LoginPage'
 
 const index = () => {
-  return (
-    <>
-      <LoginPage />
-    </>
-  );
-};
+    return (
+        <>
+            <LoginPage />
+        </>
+    )
+}
 
-export default index;
+export default index
