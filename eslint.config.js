@@ -23,6 +23,13 @@ export default tseslint.config([
         },
         rules: {
             'no-console': 'error'
+        },
+
+        // 🔥 Instead of overrides → add another config object
+
+        files: ['src/components/ui/**'],
+        rules: {
+            'react-refresh/only-export-components': 'off'
         }
     }
 ])
