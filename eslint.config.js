@@ -7,7 +7,7 @@ import { globalIgnores } from 'eslint/config'
 import eslintConfigPrettier from 'eslint-config-prettier'
 
 export default tseslint.config([
-    globalIgnores(['dist']),
+    globalIgnores(['dist', 'node_modules', 'build']),
     {
         files: ['**/*.{ts,tsx}'],
         extends: [
@@ -20,6 +20,9 @@ export default tseslint.config([
         languageOptions: {
             ecmaVersion: 2020,
             globals: globals.browser
+        },
+        rules: {
+            'no-console': 'error'
         }
     }
 ])

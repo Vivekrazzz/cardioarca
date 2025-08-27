@@ -7,7 +7,7 @@
         "dev": "vite",
         "prepare": "husky",
         "build": "tsc -b && vite build",
-        "lint": "eslint .",
+        "lint:eslint": "eslint .",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "preview": "vite preview",
