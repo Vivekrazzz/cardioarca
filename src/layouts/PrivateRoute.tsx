@@ -1,27 +1,45 @@
-import { Outlet, Navigate, useLocation } from 'react-router-dom'
-import { getToken } from '@/lib/helpers/tokenStorage.helper'
+// src/layouts/PrivateRoute.tsx
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 
 const PrivateRoute = () => {
-    const isAuthenticated = !!getToken()
     const location = useLocation()
-    const isHomePage = location.pathname === '/'
 
-    if (!isAuthenticated && !isHomePage) {
+    // Check if user is logged in
+    const accessToken = localStorage.getItem('access_token')
+    const role = localStorage.getItem('role') // 'patient' or 'doctor'
+
+    if (!accessToken) {
+        // Not logged in → redirect to login
         return (
             <Navigate
                 to="/login"
+                state={{ from: location }}
                 replace
             />
         )
     }
 
-    return (
-        <div>
-            {/* Student layout code */}
+    // Role-based redirect logic
+    if (location.pathname.startsWith('/doctor') && role !== 'doctor') {
+        return (
+            <Navigate
+                to="/patient"
+                replace
+            />
+        )
+    }
 
-            <Outlet />
-        </div>
-    )
+    if (location.pathname.startsWith('/patient') && role !== 'patient') {
+        return (
+            <Navigate
+                to="/doctor"
+                replace
+            />
+        )
+    }
+
+    // Authorized → render child routes
+    return <Outlet />
 }
 
 export default PrivateRoute

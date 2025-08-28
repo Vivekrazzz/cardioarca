@@ -1,6 +1,5 @@
 import { LoginForm } from '@/components/login-form'
 import LoginImage from '@/assets/login/login-Image.jpg'
-
 export default function LoginPage() {
     return (
         <div className="grid min-h-svh lg:grid-cols-2">
